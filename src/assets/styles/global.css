@@ -1,0 +1,87 @@
+:root {
+  /* Colors */
+  --color-background: #101318;
+  --color-surface: #191e26;
+  --color-surface-light: #222a35;
+
+  --color-primary: #c5f36b;
+  --color-primary-hover: #d3ff7a;
+
+  --color-text-primary: #f5f6f2;
+  --color-text-secondary: #929ba8;
+
+  --color-border: #303946;
+
+  --color-success: #69d6a5;
+  --color-danger: #f28b82;
+
+  /* Font Sizes */
+  --font-xs: 0.75rem;
+  --font-sm: 0.875rem;
+  --font-md: 1rem;
+  --font-lg: 1.25rem;
+  --font-xl: 1.75rem;
+  --font-2xl: 2.5rem;
+  --font-display: clamp(2.5rem, 8vw, 5.5rem);
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+
+  /* Fonts */
+  --font-primary: "Manrope", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: var(--color-background);
+  color: var(--color-text-primary);
+
+  font-family: var(--font-primary);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+ul {
+  list-style: none;
+}
+
+#root {
+  min-height: 100vh;
+}
