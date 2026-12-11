@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { ENVIRONMENT } from "../environment";
 import { getLocalStorage, setLocalStorage } from "../helpers/local-storage";
+import { saveFocusSession } from "../helpers/focus-sessions";
 
 type PomodoroPhase = "focus" | "break";
 
@@ -76,7 +77,18 @@ function usePomodoro() {
   );
 
   const updatePhase = () => {
-    const nextPhase = phaseRef.current === "focus" ? "break" : "focus";
+    const completedPhase = phaseRef.current;
+
+    if (completedPhase === "focus") {
+      saveFocusSession({
+        id: crypto.randomUUID(),
+        type: "pomodoro",
+        duration: FOCUS_DURATION,
+        completedAt: new Date().toISOString(),
+      });
+    }
+
+    const nextPhase = completedPhase === "focus" ? "break" : "focus";
     const nextDuration = getDuration(nextPhase);
 
     phaseRef.current = nextPhase;

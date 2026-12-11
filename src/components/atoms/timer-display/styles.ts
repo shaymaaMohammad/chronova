@@ -18,7 +18,7 @@ export const TimerDisplayStyles = styled.div`
   .timer-value {
     color: var(--color-text-primary);
     font-family: var(--font-mono);
-    font-size: clamp(2.5rem, 9vw, 5.5rem);
+    font-size: 5rem;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.06em;
@@ -32,9 +32,37 @@ export const TimerDisplayStyles = styled.div`
     letter-spacing: -0.04em;
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 1199px) {
     .timer-value {
-      font-size: clamp(2rem, 10vw, 3.5rem);
+      font-size: 4.5rem;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .timer-value {
+      font-size: 4rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .timer-value {
+      font-size: 3.5rem;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .timer-value {
+      font-size: 2.8rem;
+    }
+
+    .timer-label {
+      letter-spacing: 0.12em;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .timer-value {
+      font-size: 2.35rem;
     }
   }
 `;

@@ -1,45 +1,11 @@
 import styled from "styled-components";
 
 export const HomePageStyles = styled.div`
-  min-height: 100vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  padding: var(--space-xl) var(--space-2xl);
+  gap: var(--space-xl);
   background: var(--color-background);
-
-  .page-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: var(--space-lg);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    color: var(--color-text-primary);
-    font-size: var(--font-md);
-    font-weight: 800;
-    letter-spacing: 0.12em;
-  }
-
-  .brand-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: var(--radius-full);
-    background: var(--color-primary);
-    box-shadow: 0 0 12px var(--color-primary);
-  }
-
-  .header-label,
-  .page-footer {
-    color: var(--color-text-secondary);
-    font-size: var(--font-xs);
-    font-weight: 600;
-    letter-spacing: 0.12em;
-  }
 
   .stopwatch-section {
     width: 100%;
@@ -54,7 +20,6 @@ export const HomePageStyles = styled.div`
     justify-content: center;
     gap: var(--space-sm);
     margin-bottom: var(--space-lg);
-
     color: var(--color-primary);
     font-size: var(--font-xs);
     font-weight: 700;
@@ -85,7 +50,6 @@ export const HomePageStyles = styled.div`
 
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
   }
 
@@ -93,7 +57,6 @@ export const HomePageStyles = styled.div`
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-
     color: var(--color-text-secondary);
     font-size: var(--font-xs);
     font-weight: 700;
@@ -153,6 +116,7 @@ export const HomePageStyles = styled.div`
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: var(--space-md);
     margin-bottom: var(--space-lg);
   }
 
@@ -187,7 +151,6 @@ export const HomePageStyles = styled.div`
     align-items: center;
     gap: var(--space-sm);
     padding: var(--space-2xl);
-
     background: var(--color-surface);
     border: 1px dashed var(--color-border);
     border-radius: var(--radius-md);
@@ -222,7 +185,6 @@ export const HomePageStyles = styled.div`
     flex-direction: column;
     gap: var(--space-sm);
     padding: var(--space-lg);
-
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -300,7 +262,6 @@ export const HomePageStyles = styled.div`
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-sm);
-
     color: var(--color-text-primary);
     font-size: var(--font-sm);
     font-weight: 700;
@@ -355,15 +316,6 @@ export const HomePageStyles = styled.div`
     background: rgba(242, 139, 130, 0.12);
   }
 
-  .page-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-    padding-top: var(--space-lg);
-    border-top: 1px solid var(--color-border);
-  }
-
   .pomodoro-phase {
     display: flex;
     flex-direction: column;
@@ -391,31 +343,46 @@ export const HomePageStyles = styled.div`
     gap: var(--space-md);
   }
 
-  @media (max-width: 380px) {
-    .pomodoro-controls {
-      width: 100%;
-    }
-
-    .pomodoro-controls button {
-      flex: 1;
-      min-width: 0;
-    }
+  .page-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-lg) 0;
+    color: var(--color-text-secondary);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--font-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
   }
 
-  @media (max-width: 600px) {
-    padding: var(--space-lg) var(--space-md);
-
-    .header-label {
-      font-size: 0.6rem;
-    }
-
+  @media (max-width: 1199px) {
     .stopwatch-section {
       padding: var(--space-2xl) 0;
     }
 
     .timer-card {
-      padding: var(--space-2xl) var(--space-md);
+      padding: var(--space-2xl) var(--space-xl);
+    }
+  }
+
+  @media (max-width: 991px) {
+    .stopwatch-section {
+      max-width: 680px;
+    }
+
+    .timer-card {
       gap: var(--space-lg);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .stopwatch-section {
+      padding: var(--space-xl) 0;
+    }
+
+    .timer-card {
+      padding: var(--space-xl) var(--space-lg);
     }
 
     .lap-highlights {
@@ -426,14 +393,37 @@ export const HomePageStyles = styled.div`
       padding: var(--space-md);
     }
 
+    .laps-table-header,
+    .lap-row {
+      padding: var(--space-md);
+    }
+  }
+
+  @media (max-width: 575px) {
+    gap: var(--space-lg);
+
+    .stopwatch-section {
+      padding: var(--space-lg) 0;
+    }
+
+    .timer-card {
+      padding: var(--space-xl) var(--space-md);
+      gap: var(--space-lg);
+    }
+
+    .lap-highlights {
+      grid-template-columns: 1fr;
+    }
+
     .highlight-card strong {
       font-size: var(--font-md);
     }
 
     .laps-table-header,
     .lap-row {
-      padding: var(--space-md) var(--space-sm);
+      grid-template-columns: 0.8fr 1.2fr 1.2fr;
       gap: var(--space-xs);
+      padding: var(--space-sm);
     }
 
     .laps-table-header {
@@ -450,23 +440,23 @@ export const HomePageStyles = styled.div`
     }
 
     .lap-badge {
-      font-size: 0.45rem;
+      display: none;
     }
 
     .page-footer {
+      align-items: center;
       flex-direction: column;
       text-align: center;
-    }
-  }
-
-  @media (max-width: 360px) {
-    .laps-table-header,
-    .lap-row {
-      grid-template-columns: 0.8fr 1.2fr 1.2fr;
+      font-size: 0.65rem;
     }
 
-    .lap-badge {
-      display: none;
+    .pomodoro-controls {
+      width: 100%;
+    }
+
+    .pomodoro-controls button {
+      flex: 1;
+      min-width: 0;
     }
   }
 `;

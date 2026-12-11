@@ -1,16 +1,16 @@
 :root {
   /* Colors */
-  --color-background: #101318;
-  --color-surface: #191e26;
-  --color-surface-light: #222a35;
+  --color-background: #0b1730;
+  --color-surface: #142544;
+  --color-surface-light: #1c3152;
 
   --color-primary: #c5f36b;
   --color-primary-hover: #d3ff7a;
 
   --color-text-primary: #f5f6f2;
-  --color-text-secondary: #929ba8;
+  --color-text-secondary: #a7b3ca;
 
-  --color-border: #303946;
+  --color-border: #293d5e;
 
   --color-success: #69d6a5;
   --color-danger: #f28b82;
@@ -22,7 +22,7 @@
   --font-lg: 1.25rem;
   --font-xl: 1.75rem;
   --font-2xl: 2.5rem;
-  --font-display: clamp(2.5rem, 8vw, 5.5rem);
+  --font-display: 4rem;
 
   /* Spacing */
   --space-xs: 0.5rem;
@@ -53,14 +53,22 @@
   box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--color-background);
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
-
-  background: var(--color-background);
   color: var(--color-text-primary);
-
   font-family: var(--font-primary);
+}
+
+#root {
+  min-height: 100vh;
 }
 
 button {
@@ -80,8 +88,4 @@ button:disabled {
 
 ul {
   list-style: none;
-}
-
-#root {
-  min-height: 100vh;
 }

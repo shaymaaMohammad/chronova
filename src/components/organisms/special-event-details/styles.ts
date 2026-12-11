@@ -37,19 +37,22 @@ const float = keyframes`
 export const SpecialEventDetailsStyles = styled.div`
   position: relative;
   overflow: hidden;
+
   min-height: 550px;
   padding: 30px 24px;
+
   border-radius: 22px;
-  color: #f5f3ff;
+
+  color: #f5f6f2;
 
   background:
     radial-gradient(
       circle at 15% 15%,
-      rgba(103, 80, 164, 0.3),
+      rgba(197, 243, 107, 0.08),
       transparent 35%
     ),
-    radial-gradient(circle at 85% 80%, rgba(47, 87, 148, 0.3), transparent 35%),
-    linear-gradient(145deg, #111329, #191a38 55%, #101b32);
+    radial-gradient(circle at 85% 80%, rgba(47, 87, 148, 0.2), transparent 35%),
+    linear-gradient(145deg, #0b1730, #142544 55%, #101b32);
 
   .stars {
     position: absolute;
@@ -59,7 +62,7 @@ export const SpecialEventDetailsStyles = styled.div`
 
   .stars span {
     position: absolute;
-    color: #f5d995;
+    color: #c5f36b;
     animation: ${starMove} 3s infinite ease-in-out;
   }
 
@@ -107,54 +110,109 @@ export const SpecialEventDetailsStyles = styled.div`
   .details-content {
     position: relative;
     z-index: 1;
-    max-width: 650px;
-    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+    max-width: none;
+    margin: 0;
   }
 
   .back-button {
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 30px;
+    display: block;
+    align-self: flex-start;
+
+    width: fit-content;
+    margin: 0;
     padding: 10px 17px;
-    color: #e3defb;
-    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(197, 243, 107, 0.2);
+    border-radius: 30px;
+
+    color: #c5f36b;
+    background: rgba(197, 243, 107, 0.06);
+
     cursor: pointer;
-    transition: 0.3s;
+
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease;
+
+    &:hover {
+      border-color: rgba(197, 243, 107, 0.45);
+      background: rgba(197, 243, 107, 0.12);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #c5f36b;
+      outline-offset: 3px;
+    }
   }
 
-  .back-button:hover {
-    background: rgba(255, 255, 255, 0.13);
+  .delete-button {
+    display: block;
+    width: fit-content;
+    margin: 24px auto 0;
+    padding: 10px 20px;
+
+    border: 1px solid rgba(242, 139, 130, 0.3);
+    border-radius: 30px;
+
+    color: #f28b82;
+    background: rgba(242, 139, 130, 0.06);
+
+    cursor: pointer;
+    transition: var(--transition-fast);
+
+    &:hover {
+      border-color: #f28b82;
+      background: rgba(242, 139, 130, 0.12);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #f28b82;
+      outline-offset: 3px;
+    }
   }
 
   .event-content {
-    text-align: center;
     padding: 35px 10px 15px;
+    text-align: center;
   }
 
   .event-symbol {
-    font-size: 48px;
     margin-bottom: 18px;
+    font-size: 48px;
     animation: ${float} 4s infinite ease-in-out;
   }
 
   .event-label {
     display: block;
-    color: #d7bd83;
+    margin-bottom: 15px;
+
+    color: #c5f36b;
+
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 3px;
-    margin-bottom: 15px;
   }
 
   .event-content h2 {
-    font-size: clamp(26px, 5vw, 40px);
     margin: 0 0 14px;
-    color: #ffffff;
+
+    color: #f5f6f2;
+
+    font-size: 40px;
+    font-weight: 600;
   }
 
   .event-description {
     max-width: 460px;
     margin: 0 auto;
-    color: #b9bad0;
+
+    color: #a7b3ca;
     line-height: 1.8;
   }
 
@@ -162,82 +220,108 @@ export const SpecialEventDetailsStyles = styled.div`
     display: flex;
     flex-direction: column;
     gap: 8px;
+
     margin: 35px auto 20px;
   }
 
   .time-label {
-    color: #d7bd83;
+    color: #c5f36b;
     font-size: 11px;
     letter-spacing: 3px;
   }
 
   .historical-time strong {
-    font-size: clamp(45px, 8vw, 70px);
+    color: #c5f36b;
+
+    font-size: 70px;
     font-weight: 600;
-    color: #f5d995;
     letter-spacing: 5px;
   }
 
   .historical-time span:last-child {
-    color: #c2c1d4;
+    color: #a7b3ca;
   }
 
   .sunrise {
     position: relative;
+
     width: 100%;
     max-width: 330px;
     height: 100px;
-    margin: 35px auto 15px;
+
     overflow: hidden;
+
+    margin: 35px auto 15px;
+
     border-radius: 160px 160px 0 0;
-    background: linear-gradient(to top, #d58b70, #7e638b, #252b54);
+
+    background: linear-gradient(to top, #8c9d78, #536d75, #252b54);
   }
 
   .sun {
     position: absolute;
+
     width: 65px;
     height: 65px;
+
     bottom: 15px;
     left: 50%;
+
     transform: translateX(-50%);
+
     border-radius: 50%;
-    background: #ffe0a1;
-    box-shadow: 0 0 35px rgba(255, 208, 132, 0.7);
+
+    background: #c5f36b;
+
+    box-shadow: 0 0 35px rgba(197, 243, 107, 0.4);
+
     animation: ${sunRise} 2s ease-out;
   }
 
   .horizon {
     position: absolute;
     bottom: 0;
+
     width: 100%;
     height: 20px;
-    background: #25203d;
+
+    background: #142544;
   }
 
   .memory-clock {
+    max-width: 360px;
+
     margin: 35px auto;
     padding: 25px 15px;
-    max-width: 360px;
-    border: 1px solid rgba(215, 189, 131, 0.25);
+
+    border: 1px solid rgba(197, 243, 107, 0.2);
     border-radius: 18px;
-    background: rgba(255, 255, 255, 0.05);
+
+    background: rgba(255, 255, 255, 0.04);
   }
 
   .memory-clock span,
   .memory-clock small {
     display: block;
-    color: #c5c2da;
+
+    color: #a7b3ca;
+
     font-size: 11px;
     letter-spacing: 2px;
   }
 
   .memory-clock strong {
     display: block;
+
     margin: 15px 0;
+
+    color: #c5f36b;
+
     font-size: 65px;
-    color: #f5d995;
     font-family: monospace;
     letter-spacing: 5px;
+
+    overflow-wrap: anywhere;
   }
 
   .elapsed-container {
@@ -245,8 +329,8 @@ export const SpecialEventDetailsStyles = styled.div`
   }
 
   .elapsed-container > p {
-    color: #c5c2da;
     margin-bottom: 18px;
+    color: #a7b3ca;
   }
 
   .elapsed-grid {
@@ -257,39 +341,48 @@ export const SpecialEventDetailsStyles = styled.div`
 
   .elapsed-grid div {
     padding: 17px 5px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 13px;
-    background: rgba(255, 255, 255, 0.06);
+
+    background: rgba(255, 255, 255, 0.04);
   }
 
   .elapsed-grid strong {
     display: block;
+
+    color: #c5f36b;
+
     font-size: 27px;
-    color: #f5d995;
     font-family: monospace;
   }
 
   .elapsed-grid span {
     display: block;
     margin-top: 7px;
-    color: #aaaac3;
+
+    color: #a7b3ca;
     font-size: 12px;
   }
 
   .waiting-message {
-    color: #f5d995 !important;
+    color: #c5f36b !important;
   }
 
   .birthday-stars {
-    color: #f5d995;
+    margin-bottom: 20px;
+
+    color: #c5f36b;
+
     font-size: 32px;
     letter-spacing: 12px;
-    margin-bottom: 20px;
   }
 
   .birthday-decoration {
-    font-size: 75px;
     margin: 25px 0;
+
+    font-size: 75px;
+
     animation: ${float} 3s infinite ease-in-out;
   }
 
@@ -297,43 +390,71 @@ export const SpecialEventDetailsStyles = styled.div`
     display: flex;
     flex-direction: column;
     gap: 12px;
+
     max-width: 320px;
     margin: 30px auto;
+
     text-align: left;
   }
 
   .birthday-form label {
-    color: #e3defb;
+    color: #f5f6f2;
     font-size: 14px;
   }
 
   .birthday-form input {
+    box-sizing: border-box;
+
     width: 100%;
     padding: 13px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 10px;
-    outline: none;
-    color: white;
-    background: rgba(255, 255, 255, 0.08);
-  }
 
-  .birthday-form input:focus {
-    border-color: #d7bd83;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+
+    outline: none;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+
+    font: inherit;
+
+    transition: border-color 0.3s ease;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    &:focus {
+      border-color: #c5f36b;
+    }
   }
 
   .birthday-form button {
     padding: 13px;
+
     border: none;
     border-radius: 10px;
-    color: #242039;
-    background: #e4c98e;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.3s;
-  }
 
-  .birthday-form button:hover {
-    background: #f5d995;
+    color: #142544;
+    background: #c5f36b;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease;
+
+    &:hover {
+      background: #d3ff7a;
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+    }
   }
 
   .age-result {
@@ -343,25 +464,76 @@ export const SpecialEventDetailsStyles = styled.div`
 
   .age-result span {
     display: block;
-    color: #f5d995;
+    color: #c5f36b;
     font-size: 20px;
   }
 
   .age-result strong {
     display: block;
+
     margin: 10px 0;
-    font-size: 75px;
+
     color: #ffffff;
+    font-size: 75px;
   }
 
   .age-result p {
-    color: #c5c2da;
+    color: #a7b3ca;
   }
 
   .event-message {
     margin-top: 35px;
-    color: #d7bd83;
+
+    color: #c5f36b;
     font-style: italic;
+  }
+
+  @media (max-width: 767px) {
+    .event-content h2 {
+      font-size: 32px;
+    }
+
+    .historical-time strong {
+      font-size: 55px;
+    }
+
+    .memory-clock strong {
+      font-size: 50px;
+    }
+  }
+
+  @media (max-width: 575px) {
+    padding: 20px 14px;
+
+    .event-content {
+      padding: 28px 5px 15px;
+    }
+
+    .event-content h2 {
+      font-size: 26px;
+    }
+
+    .elapsed-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .memory-clock strong {
+      font-size: 38px;
+      letter-spacing: 2px;
+    }
+
+    .event-label {
+      letter-spacing: 2px;
+    }
+
+    .historical-time strong {
+      font-size: 45px;
+      letter-spacing: 2px;
+    }
+
+    .back-button {
+      font-size: 13px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -372,25 +544,11 @@ export const SpecialEventDetailsStyles = styled.div`
     .age-result {
       animation: none;
     }
-  }
 
-  @media (max-width: 500px) {
-    padding: 20px 14px;
-
-    .event-content {
-      padding-top: 28px;
-    }
-
-    .elapsed-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .memory-clock strong {
-      font-size: 48px;
-    }
-
-    .event-label {
-      letter-spacing: 2px;
+    .back-button,
+    .delete-button,
+    .birthday-form button {
+      transition: none;
     }
   }
 `;

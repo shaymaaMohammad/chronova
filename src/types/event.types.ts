@@ -1,4 +1,4 @@
-export type SpecialEventType = "historical" | "memory" | "birthday";
+export type SpecialEventType = "historical" | "memory" | "birthday" | "custom";
 
 export interface SpecialEvent {
   id: number;

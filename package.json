@@ -11,11 +11,15 @@
   },
   "dependencies": {
     "bootstrap": "^5.3.9",
+    "formik": "^2.4.9",
     "react": "^19.3.1",
     "react-bootstrap": "^2.10.10",
     "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "react-select": "^5.10.2",
     "react-toastify": "^11.2.0",
-    "styled-components": "^6.7.0"
+    "styled-components": "^6.7.0",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

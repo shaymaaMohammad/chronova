@@ -7,22 +7,54 @@ import { SpecialEventDetailsStyles } from "./styles";
 interface SpecialEventDetailsProps {
   event: SpecialEvent;
   onBack: () => void;
+  onDelete: (eventId: number) => void;
 }
 
-function SpecialEventDetails({ event, onBack }: SpecialEventDetailsProps) {
+interface TimeDifference {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+}
+
+function getTimeDifference(milliseconds: number): TimeDifference {
+  const totalSeconds = Math.floor(Math.abs(milliseconds) / 1000);
+
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  return {
+    days,
+    hours,
+    minutes,
+    seconds,
+  };
+}
+
+function SpecialEventDetails({
+  event,
+  onBack,
+  onDelete,
+}: SpecialEventDetailsProps) {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [birthYear, setBirthYear] = useState("");
   const [showAge, setShowAge] = useState(false);
 
+  const isLiveEvent = event.type === "memory" || event.type === "custom";
+
   useEffect(() => {
-    if (event.type !== "memory") return;
+    if (!isLiveEvent) {
+      return;
+    }
 
     const interval = setInterval(() => {
       setCurrentTime(new Date());
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [event.type]);
+  }, [isLiveEvent]);
 
   const getEventDate = () => {
     return new Date(`${event.date}T${event.time}:00`);
@@ -36,25 +68,12 @@ function SpecialEventDetails({ event, onBack }: SpecialEventDetailsProps) {
     });
   };
 
-  const getElapsedTime = () => {
-    const difference = currentTime.getTime() - getEventDate().getTime();
-
-    if (difference < 0) return null;
-
-    const seconds = Math.floor(difference / 1000);
-
-    const days = Math.floor(seconds / 86400);
-    const hours = Math.floor((seconds % 86400) / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    const remainingSeconds = seconds % 60;
-
-    return { days, hours, minutes, seconds: remainingSeconds };
-  };
-
   const getAge = () => {
     const year = Number(birthYear);
 
-    if (year === 1997) return 70;
+    if (year === 1997) {
+      return 70;
+    }
 
     return new Date().getFullYear() - year;
   };
@@ -74,7 +93,18 @@ function SpecialEventDetails({ event, onBack }: SpecialEventDetailsProps) {
     setShowAge(true);
   };
 
-  const elapsedTime = event.type === "memory" ? getElapsedTime() : null;
+  const eventDate =
+    event.type === "memory" || event.type === "custom" ? getEventDate() : null;
+
+  const timeDifference =
+    eventDate && !Number.isNaN(eventDate.getTime())
+      ? eventDate.getTime() - currentTime.getTime()
+      : null;
+
+  const isFutureEvent = timeDifference !== null && timeDifference > 0;
+
+  const elapsedTime =
+    timeDifference !== null ? getTimeDifference(timeDifference) : null;
 
   return (
     <SpecialEventDetailsStyles>
@@ -89,12 +119,12 @@ function SpecialEventDetails({ event, onBack }: SpecialEventDetailsProps) {
 
       <div className="details-content">
         <button className="back-button" type="button" onClick={onBack}>
-          ← Back to memories
+          ← Back to archive
         </button>
 
         {event.type === "historical" && (
           <div className="event-content historical">
-            <div className="event-symbol">🇸🇾</div>
+            <div className="event-symbol">{event.icon}</div>
 
             <span className="event-label">A HISTORIC MOMENT</span>
 
@@ -104,7 +134,9 @@ function SpecialEventDetails({ event, onBack }: SpecialEventDetailsProps) {
 
             <div className="historical-time">
               <span className="time-label">THE MOMENT</span>
+
               <strong>{event.time}</strong>
+
               <span>{getFormattedDate()}</span>
             </div>
 
@@ -114,14 +146,14 @@ function SpecialEventDetails({ event, onBack }: SpecialEventDetailsProps) {
             </div>
 
             <p className="event-message">
-              A morning that will always be remembered.
+              A moment that will always be remembered.
             </p>
           </div>
         )}
 
         {event.type === "memory" && (
           <div className="event-content memory">
-            <div className="event-symbol">✦</div>
+            <div className="event-symbol">{event.icon}</div>
 
             <span className="event-label">A LEGENDARY MEETING</span>
 
@@ -130,7 +162,7 @@ function SpecialEventDetails({ event, onBack }: SpecialEventDetailsProps) {
             <p className="event-description">{event.description}</p>
 
             <div className="memory-clock">
-              <span>THE COUNTDOWN OF MEMORIES</span>
+              <span>THE MOMENT</span>
 
               <strong>{event.time}</strong>
 
@@ -140,7 +172,7 @@ function SpecialEventDetails({ event, onBack }: SpecialEventDetailsProps) {
             <div className="elapsed-container">
               <p>Time since that moment</p>
 
-              {elapsedTime ? (
+              {elapsedTime && !isFutureEvent ? (
                 <div className="elapsed-grid">
                   <div>
                     <strong>{elapsedTime.days}</strong>
@@ -198,8 +230,8 @@ function SpecialEventDetails({ event, onBack }: SpecialEventDetailsProps) {
                 step="1"
                 placeholder="Example: 1997"
                 value={birthYear}
-                onChange={(event) => {
-                  setBirthYear(event.target.value);
+                onChange={(inputEvent) => {
+                  setBirthYear(inputEvent.target.value);
                   setShowAge(false);
                 }}
               />
@@ -212,7 +244,9 @@ function SpecialEventDetails({ event, onBack }: SpecialEventDetailsProps) {
             {showAge && (
               <div className="age-result">
                 <span>Surprise! 🎉</span>
+
                 <strong>{getAge()}</strong>
+
                 <p>Years of experience and wisdom!</p>
               </div>
             )}
@@ -220,6 +254,70 @@ function SpecialEventDetails({ event, onBack }: SpecialEventDetailsProps) {
             <p className="event-message">
               Another year, another reason to celebrate.
             </p>
+          </div>
+        )}
+
+        {event.type === "custom" && (
+          <div className="event-content memory">
+            <div className="event-symbol">{event.icon}</div>
+
+            <span className="event-label">{event.badge.toUpperCase()}</span>
+
+            <h2>{event.title}</h2>
+
+            <p className="event-description">{event.description}</p>
+
+            <div className="memory-clock">
+              <span>YOUR SPECIAL MOMENT</span>
+
+              <strong>{event.time}</strong>
+
+              <small>{getFormattedDate().toUpperCase()}</small>
+            </div>
+
+            <div className="elapsed-container">
+              <p>
+                {isFutureEvent
+                  ? "Time remaining until this moment"
+                  : "Time since this moment"}
+              </p>
+
+              {elapsedTime && (
+                <div className="elapsed-grid">
+                  <div>
+                    <strong>{elapsedTime.days}</strong>
+                    <span>Days</span>
+                  </div>
+
+                  <div>
+                    <strong>{elapsedTime.hours}</strong>
+                    <span>Hours</span>
+                  </div>
+
+                  <div>
+                    <strong>{elapsedTime.minutes}</strong>
+                    <span>Minutes</span>
+                  </div>
+
+                  <div>
+                    <strong>{elapsedTime.seconds}</strong>
+                    <span>Seconds</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <p className="event-message">
+              Every moment has a story worth keeping.
+            </p>
+
+            <button
+              className="delete-button"
+              type="button"
+              onClick={() => onDelete(event.id)}
+            >
+              Delete this capsule
+            </button>
           </div>
         )}
       </div>

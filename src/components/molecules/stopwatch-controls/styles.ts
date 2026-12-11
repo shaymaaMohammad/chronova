@@ -1,6 +1,7 @@
 import styled from "styled-components";
 
 export const StopwatchControlsStyles = styled.div`
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -15,13 +16,12 @@ export const StopwatchControlsStyles = styled.div`
     color: var(--color-text-secondary);
   }
 
-  @media (max-width: 480px) {
-    width: 100%;
+  @media (max-width: 575px) {
     gap: var(--space-sm);
 
     .control-button {
       flex: 1;
-      min-width: 100px;
+      min-width: 0;
     }
   }
 `;

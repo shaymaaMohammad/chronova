@@ -5,6 +5,7 @@ export const TimerModeSelectorStyles = styled.div`
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
+
   padding: var(--space-xs);
 
   background: var(--color-surface);
@@ -18,7 +19,7 @@ export const TimerModeSelectorStyles = styled.div`
     letter-spacing: 0.08em;
   }
 
-  @media (max-width: 380px) {
+  @media (max-width: 575px) {
     width: 100%;
 
     .mode-button {

@@ -1,38 +1,7 @@
-import styled, { createGlobalStyle } from "styled-components";
-
-export const ModalGlobalStyles = createGlobalStyle`
-  .midnight-modal-dialog {
-    max-width: 950px;
-  }
-
-  .midnight-modal-content {
-    overflow: hidden;
-    border: 1px solid #394451;
-    border-radius: 6px;
-    background: #121c28;
-  }
-
-  .midnight-modal-backdrop {
-    background: #070d14;
-  }
-
-  .midnight-modal-backdrop.show {
-    opacity: 0.88;
-  }
-
-  .midnight-modal-content .modal-body {
-    padding: 0;
-  }
-
-  @media (max-width: 576px) {
-    .midnight-modal-dialog {
-      margin: 12px;
-    }
-  }
-`;
+import styled from "styled-components";
 
 export const SpecialEventsModalStyles = styled.div`
-  padding: 42px;
+  padding: var(--space-2xl);
   color: #f0eee8;
 
   background:
@@ -47,8 +16,8 @@ export const SpecialEventsModalStyles = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 20px;
-    margin-bottom: 45px;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
   }
 
   .header-content {
@@ -57,20 +26,20 @@ export const SpecialEventsModalStyles = styled.div`
 
   .eyebrow {
     display: block;
-    margin-bottom: 24px;
+    margin-bottom: var(--space-md);
     color: #c5a878;
     font-size: 10px;
     font-weight: 600;
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
   }
 
   .archive-header h2 {
     margin: 0;
     color: #f0eee8;
     font-family: Georgia, serif;
-    font-size: clamp(38px, 6vw, 62px);
+    font-size: 3.5rem;
     font-weight: 400;
-    line-height: 1.1;
+    line-height: 1.08;
   }
 
   .archive-header h2 span {
@@ -79,10 +48,11 @@ export const SpecialEventsModalStyles = styled.div`
   }
 
   .archive-header p {
-    margin-top: 18px;
+    margin: var(--space-md) 0 0;
     color: #9ba7b2;
-    font-size: 14px;
-    letter-spacing: 0.3px;
+    font-size: var(--font-sm);
+    letter-spacing: 0.2px;
+    line-height: 1.6;
   }
 
   .close-button {
@@ -100,8 +70,7 @@ export const SpecialEventsModalStyles = styled.div`
 
     font-size: 25px;
     cursor: pointer;
-
-    transition: 0.3s;
+    transition: var(--transition-fast);
   }
 
   .close-button:hover {
@@ -114,10 +83,10 @@ export const SpecialEventsModalStyles = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    gap: var(--space-md);
 
-    padding: 15px 0;
-    margin-bottom: 20px;
+    padding: var(--space-md) 0;
+    margin-bottom: var(--space-lg);
 
     border-top: 1px solid #394451;
     border-bottom: 1px solid #394451;
@@ -131,16 +100,52 @@ export const SpecialEventsModalStyles = styled.div`
   .events-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: var(--space-md);
+  }
+
+  .create-capsule-button {
+    width: 100%;
+    min-height: 54px;
+    margin-top: var(--space-lg);
+    padding: var(--space-md) var(--space-lg);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-sm);
+
+    color: #c5a878;
+    background: rgba(197, 168, 120, 0.06);
+    border: 1px dashed #6b604c;
+    border-radius: var(--radius-sm);
+
+    font-size: var(--font-xs);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+
+    transition: var(--transition-fast);
+  }
+
+  .create-capsule-button:hover {
+    color: #f0eee8;
+    background: rgba(197, 168, 120, 0.12);
+    border-color: #c5a878;
+  }
+
+  .create-capsule-button span {
+    font-size: 22px;
+    line-height: 1;
   }
 
   .archive-footer {
     display: flex;
     justify-content: space-between;
-    gap: 15px;
+    align-items: center;
+    gap: var(--space-md);
 
-    margin-top: 35px;
-    padding-top: 20px;
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
 
     border-top: 1px solid #394451;
 
@@ -150,15 +155,29 @@ export const SpecialEventsModalStyles = styled.div`
     letter-spacing: 2px;
   }
 
-  @media (max-width: 650px) {
-    padding: 25px 18px;
+  @media (max-width: 991px) {
+    padding: var(--space-xl);
+
+    .archive-header h2 {
+      font-size: 3rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .events-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 575px) {
+    padding: var(--space-lg);
 
     .archive-header {
-      margin-bottom: 30px;
+      margin-bottom: var(--space-lg);
     }
 
     .archive-header h2 {
-      font-size: 38px;
+      font-size: 2.3rem;
     }
 
     .eyebrow {
@@ -166,18 +185,27 @@ export const SpecialEventsModalStyles = styled.div`
       letter-spacing: 2px;
     }
 
-    .events-grid {
-      grid-template-columns: 1fr;
+    .close-button {
+      width: 36px;
+      height: 36px;
+    }
+
+    .archive-info {
+      font-size: 9px;
+      letter-spacing: 1px;
     }
 
     .archive-footer {
+      flex-direction: column;
+      align-items: flex-start;
       font-size: 8px;
       letter-spacing: 1px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .close-button {
+    .close-button,
+    .create-capsule-button {
       transition: none;
     }
   }

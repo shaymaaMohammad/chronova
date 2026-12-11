@@ -10,54 +10,56 @@ export const SpecialEventCardStyles = styled.button<{
 
   width: 100%;
   min-height: 225px;
-  padding: 24px;
+  padding: var(--space-lg);
 
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 22px;
+  gap: var(--space-lg);
 
   text-align: left;
-  color: #ffffff;
+  color: var(--color-text-primary);
 
   border: 1px solid
     ${({ $type }) =>
       $type === "historical"
-        ? "rgba(118, 190, 151, 0.3)"
+        ? "rgba(105, 214, 165, 0.25)"
         : $type === "memory"
-          ? "rgba(153, 132, 220, 0.3)"
-          : "rgba(222, 155, 181, 0.3)"};
+          ? "rgba(153, 132, 220, 0.25)"
+          : "rgba(222, 155, 181, 0.25)"};
 
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
 
-  background: ${({ $type }) =>
-    $type === "historical"
-      ? "radial-gradient(circle at 90% 10%, rgba(104, 173, 137, 0.2), transparent 45%), linear-gradient(145deg, #1b2b35, #19243a)"
-      : $type === "memory"
-        ? "radial-gradient(circle at 90% 10%, rgba(133, 112, 205, 0.25), transparent 45%), linear-gradient(145deg, #252044, #19213d)"
-        : "radial-gradient(circle at 90% 10%, rgba(207, 130, 163, 0.2), transparent 45%), linear-gradient(145deg, #35223b, #24203d)"};
+  background:
+    ${({ $type }) =>
+      $type === "historical"
+        ? "radial-gradient(circle at 90% 10%, rgba(105, 214, 165, 0.13), transparent 45%)"
+        : $type === "memory"
+          ? "radial-gradient(circle at 90% 10%, rgba(153, 132, 220, 0.16), transparent 45%)"
+          : "radial-gradient(circle at 90% 10%, rgba(222, 155, 181, 0.13), transparent 45%)"},
+    linear-gradient(145deg, #1c3152, #142544);
 
   cursor: pointer;
 
   transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
 
     border-color: ${({ $type }) =>
       $type === "historical"
-        ? "#91c9a7"
+        ? "#69d6a5"
         : $type === "memory"
           ? "#b6a3f3"
           : "#e7a9c4"};
   }
 
   &:focus-visible {
-    outline: 2px solid #e6cd95;
+    outline: 2px solid var(--color-primary);
     outline-offset: 4px;
   }
 
@@ -68,7 +70,7 @@ export const SpecialEventCardStyles = styled.button<{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--space-sm);
   }
 
   .event-icon {
@@ -78,14 +80,16 @@ export const SpecialEventCardStyles = styled.button<{
     display: grid;
     place-items: center;
 
-    border-radius: 15px;
+    flex-shrink: 0;
+
+    border-radius: var(--radius-md);
 
     background: ${({ $type }) =>
       $type === "historical"
-        ? "rgba(145, 201, 167, 0.14)"
+        ? "rgba(105, 214, 165, 0.12)"
         : $type === "memory"
-          ? "rgba(182, 163, 243, 0.14)"
-          : "rgba(231, 169, 196, 0.14)"};
+          ? "rgba(182, 163, 243, 0.12)"
+          : "rgba(231, 169, 196, 0.12)"};
 
     font-size: 28px;
   }
@@ -93,7 +97,7 @@ export const SpecialEventCardStyles = styled.button<{
   .event-badge {
     color: ${({ $type }) =>
       $type === "historical"
-        ? "#a9d9ba"
+        ? "#69d6a5"
         : $type === "memory"
           ? "#c2b2fa"
           : "#f0b7d0"};
@@ -110,16 +114,20 @@ export const SpecialEventCardStyles = styled.button<{
   }
 
   .card-content h3 {
-    margin: 0 0 10px;
-    color: #ffffff;
+    margin: 0 0 var(--space-sm);
+
+    color: var(--color-text-primary);
+
     font-size: 21px;
     font-weight: 600;
   }
 
   .card-content p {
     margin: 0;
-    color: #b8b7cd;
-    font-size: 13px;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-xs);
     line-height: 1.8;
   }
 
@@ -131,33 +139,29 @@ export const SpecialEventCardStyles = styled.button<{
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: var(--space-sm);
   }
 
   .event-info {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    color: #aaaac3;
+    gap: var(--space-sm);
+
+    color: var(--color-text-secondary);
     font-size: 11px;
   }
 
   .open-label {
-    color: ${({ $type }) =>
-      $type === "historical"
-        ? "#a9d9ba"
-        : $type === "memory"
-          ? "#c2b2fa"
-          : "#f0b7d0"};
+    color: var(--color-primary);
 
-    font-size: 13px;
+    font-size: var(--font-sm);
     font-weight: 700;
     white-space: nowrap;
   }
 
   .open-label span {
     display: inline-block;
-    transition: transform 0.3s ease;
+    transition: transform var(--transition-fast);
   }
 
   &:hover .open-label span {
@@ -166,28 +170,39 @@ export const SpecialEventCardStyles = styled.button<{
 
   .card-decoration {
     position: absolute;
+
     width: 140px;
     height: 140px;
+
     right: -55px;
     bottom: -75px;
+
     border-radius: 50%;
 
     background: ${({ $type }) =>
       $type === "historical"
-        ? "rgba(145, 201, 167, 0.08)"
+        ? "rgba(105, 214, 165, 0.07)"
         : $type === "memory"
-          ? "rgba(182, 163, 243, 0.08)"
-          : "rgba(231, 169, 196, 0.08)"};
+          ? "rgba(182, 163, 243, 0.07)"
+          : "rgba(231, 169, 196, 0.07)"};
 
     pointer-events: none;
   }
 
-  @media (max-width: 500px) {
+  @media (max-width: 767px) {
     min-height: 210px;
-    padding: 19px;
+  }
+
+  @media (max-width: 575px) {
+    padding: var(--space-md);
 
     .card-content h3 {
-      font-size: 19px;
+      font-size: var(--font-lg);
+    }
+
+    .event-badge {
+      font-size: 9px;
+      letter-spacing: 1px;
     }
   }
 
@@ -196,6 +211,10 @@ export const SpecialEventCardStyles = styled.button<{
 
     &:hover {
       transform: none;
+    }
+
+    .open-label span {
+      transition: none;
     }
   }
 `;
